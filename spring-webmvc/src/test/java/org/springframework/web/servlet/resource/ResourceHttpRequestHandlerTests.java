@@ -333,6 +333,10 @@ public class ResourceHttpRequestHandlerTests {
 		testInvalidPath("/file:" + secretPath, handler);
 		testInvalidPath("url:" + secretPath, handler);
 		testInvalidPath("/url:" + secretPath, handler);
+		testInvalidPath("classpath:testsecret/secret.txt", handler);
+		testInvalidPath("/classpath:testsecret/secret.txt", handler);
+		testInvalidPath("file:testsecret/secret.txt", handler);
+		testInvalidPath("/file:testsecret/secret.txt", handler);
 		testInvalidPath("/../.." + secretPath, handler);
 		testInvalidPath("/%2E%2E/testsecret/secret.txt", handler);
 		testInvalidPath("/%2E%2E/testsecret/secret.txt", handler);

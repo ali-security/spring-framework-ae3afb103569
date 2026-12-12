@@ -630,7 +630,8 @@ public class ResourceHttpRequestHandler extends WebContentGenerator
 	 * <li>Paths that contain "../" after a call to
 	 * {@link org.springframework.util.StringUtils#cleanPath}.
 	 * <li>Paths that represent a {@link org.springframework.util.ResourceUtils#isUrl
-	 * valid URL} or would represent one after the leading slash is removed.
+	 * valid URL}, including "classpath:", "file:" and "url:" prefix, as is or after
+	 * the leading slash is removed.
 	 * </ul>
 	 * <p><strong>Note:</strong> this method assumes that leading, duplicate '/'
 	 * or control characters (e.g. white space) have been trimmed so that the
@@ -644,7 +645,7 @@ public class ResourceHttpRequestHandler extends WebContentGenerator
 			logger.trace("Path contains \"WEB-INF\" or \"META-INF\".");
 			return true;
 		}
-		if (path.contains(":/")) {
+		if (path.contains(":")) {
 			String relativePath = (path.charAt(0) == '/' ? path.substring(1) : path);
 			if (ResourceUtils.isUrl(relativePath) || relativePath.startsWith("url:")) {
 				logger.trace("Path represents URL or has \"url:\" prefix.");

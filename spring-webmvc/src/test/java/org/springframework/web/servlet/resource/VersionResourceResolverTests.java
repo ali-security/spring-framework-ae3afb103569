@@ -194,6 +194,10 @@ public class VersionResourceResolverTests {
 	public void resolveResourceWithUrlAfterVersionRemoved() throws Exception {
 		// "file:-sha./etc:/passwd" once "-sha" is removed
 		testResolveResourceWithInvalidPathAfterVersionRemoved("file:-sha./etc:-sha/passwd");
+		// "classpath:.secret" once "-sha" is removed
+		testResolveResourceWithInvalidPathAfterVersionRemoved("classpath:-sha.secret");
+		// "file:.secret" once "-sha" is removed
+		testResolveResourceWithInvalidPathAfterVersionRemoved("file:-sha.secret");
 	}
 
 	private void testResolveResourceWithInvalidPathAfterVersionRemoved(String requestPath) {
