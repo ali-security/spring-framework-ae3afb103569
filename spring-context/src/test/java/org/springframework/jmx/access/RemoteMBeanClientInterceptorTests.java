@@ -41,14 +41,9 @@ import org.springframework.util.SocketUtils;
  */
 public class RemoteMBeanClientInterceptorTests extends MBeanClientInterceptorTests {
 
-	private static final int SERVICE_PORT;
+	private final int SERVICE_PORT = SocketUtils.findAvailableTcpPort();
 
-	private static final String SERVICE_URL;
-
-	static {
-		SERVICE_PORT = SocketUtils.findAvailableTcpPort();
-		SERVICE_URL = "service:jmx:jmxmp://localhost:" + SERVICE_PORT;
-	}
+	private final String SERVICE_URL = "service:jmx:jmxmp://localhost:" + SERVICE_PORT;
 
 
 	private JMXConnectorServer connectorServer;
